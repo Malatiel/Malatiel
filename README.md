@@ -42,20 +42,28 @@ JUnit output in CI.
 [Run a check against your API](https://github.com/Malatiel/Faultora#first-ten-minutes) ·
 [Run the payment example](https://github.com/Malatiel/Faultora/blob/main/examples/README.md#run-the-http-examples)
 
-### [Rayline for macOS](https://github.com/Malatiel/rayline-macos)
+### [Rayline](https://github.com/Malatiel/Rayline)
 
-A native SwiftUI proxy client supporting VLESS, VMess, Shadowsocks and Trojan through a pinned and SHA256-verified sing-box backend.
+Rayline is a desktop proxy client for macOS and Windows. Both clients use
+sing-box for VLESS, VMess, Shadowsocks and Trojan.
 
-The project deliberately uses the macOS SOCKS5 system proxy instead of a TUN interface. That keeps its scope clear, but makes safe system-state management essential.
+The macOS app (Swift and SwiftUI) manages the system SOCKS5 proxy.
+The Windows x64 preview (C# and WinForms on .NET 10) runs a local proxy
+by default and can also configure the user's HTTP/HTTPS proxy.
 
-Engineering highlights:
+- **Proxy recovery.** Both clients save the original settings before changing
+  them and try to restore them on disconnect or at the next launch after a crash.
+- **Automatic reconnect.** If the local sing-box process exits unexpectedly,
+  Rayline can retry up to six times with exponential backoff.
+- **Server failover.** When enabled, sing-box probes servers within the same
+  subscription and can switch between them.
+- **Profile storage.** The macOS app restricts profile files to their owner
+  (`0600`). The Windows app encrypts saved profiles and subscription URLs
+  using the current user's DPAPI keys.
 
-- Snapshots the existing proxy configuration before connecting and restores it on disconnect.
-- Recovers system settings after crashes or force quits and removes orphaned sing-box processes.
-- Keeps the original snapshot for the entire connection lifecycle, preventing Rayline from restoring its own stale proxy configuration.
-- Verifies connectivity with an end-to-end request through the tunnel; a successful SOCKS5 handshake alone is not treated as proof of a working connection.
-- Stores profiles and generated configuration with `0600` permissions.
-- Calls `networksetup` without a shell and sanitizes exported diagnostics to remove credentials, UUIDs and local paths.
+[Download Rayline](https://github.com/Malatiel/Rayline/releases/latest) ·
+[macOS setup](https://github.com/Malatiel/Rayline#quick-start-pre-built) ·
+[Windows setup](https://github.com/Malatiel/Rayline/blob/main/Windows/README.md#setup)
 
 ### [Tg-Bot-Gpt](https://github.com/Malatiel/Tg-Bot-Gpt)
 
